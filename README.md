@@ -21,7 +21,7 @@ generation pressure.
 
 ## Architecture at a glance
 
-![crag_bench architecture and data flow](docs/architecture.png)
+<img width="1185" height="878" alt="image" src="https://github.com/user-attachments/assets/8b9a6d30-1870-496d-b0f0-b8490b3abbe5" />
 
 *Top:* the software data flow — **Inputs/config** (workload `B`, the four designs, datasets,
 security `λ`) → **backend abstraction** (one op-counted `BackendBundle` = CKKS · TFHE ·
