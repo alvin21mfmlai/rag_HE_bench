@@ -1,0 +1,29 @@
+# Optional heavy/real backends and dataset/embedding stacks.
+# Install with:  pip install -r requirements-fhe.txt
+#
+# OpenFHE provides BOTH CKKS and binFHE/TFHE (DM/CGGI) and has Windows wheels.
+openfhe>=1.5.0
+
+# Alternative single-scheme CKKS backends (used as fallbacks).
+tenseal>=0.3.15 ; platform_system != "Windows" or python_version < "3.13"
+# Pyfhel>=3.4    # uncomment if a SEAL-CKKS fallback is desired
+
+# Alternative TFHE backend (Zama Concrete) — Linux / WSL only.
+concrete-python>=2.0 ; platform_system == "Linux"
+
+# Dense embeddings + real retrieval datasets (BEIR, MS MARCO, NQ, HotpotQA).
+#
+# NOTE (Windows + Python 3.13): torch 2.12's prebuilt wheel fails to load its native
+# c10.dll (WinError 1114) on Python 3.13/Windows, which cascades to break BOTH
+# sentence-transformers AND `datasets` streaming. torch 2.6.0 loads correctly; pair it
+# with transformers/sentence-transformers versions that predate torch.float8_e8m0fnu
+# (added in torch 2.7). On Linux/HPC newer versions are fine. If torch is unavailable the
+# suite automatically uses the torch-free scikit-learn LSA embedder (see embeddings.py).
+torch==2.6.0 ; platform_system == "Windows"
+torch ; platform_system != "Windows"
+transformers==4.49.0 ; platform_system == "Windows"
+sentence-transformers==3.4.1 ; platform_system == "Windows"
+sentence-transformers>=2.6 ; platform_system != "Windows"
+datasets>=2.18
+ir_datasets>=0.5
+scikit-learn>=1.3      # torch-free TF-IDF + Truncated SVD (LSA) embedding fallback

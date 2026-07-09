@@ -1,0 +1,253 @@
+# Level 4 -- large-scale measured-component + analytical composition (Sec. 6.1).
+# Auto-generated: ExperimentConfig.to_dict()-compatible. Loadable via
+#   crag_bench.runner.run_config_file(path)  /  ExperimentConfig.from_dict(yaml).
+# Backends default to ckks=auto, tfhe=auto (registry resolves real->numpy->cost_model).
+name: level4_large
+level: level4_large
+backends:
+  ckks: auto
+  tfhe: auto
+  conversion: auto
+designs:
+- kind: ckks_only
+  placement:
+    s1_query_embed: ckks
+    s2_similarity: ckks
+    s3_topk: ckks
+    s4_context: ckks
+    s5_generation: ckks
+    s6_token_control: ckks
+  description: 'Monolithic CKKS: comparisons, top-k, argmax and stopping are evaluated with polynomial
+    / sign approximations. No conversion boundaries, but control accuracy and depth suffer.'
+- kind: tfhe_assisted
+  placement:
+    s1_query_embed: ckks
+    s2_similarity: ckks
+    s3_topk: tfhe
+    s4_context: tfhe
+    s5_generation: ckks
+    s6_token_control: tfhe
+  description: 'Proposed stage-aware hybrid: CKKS keeps SIMD arithmetic (embedding, similarity, generation);
+    TFHE handles compact control (top-k, context selection, token control). Conversions at s2->s3, s4->s5,
+    s5->s6.'
+- kind: alt_hybrid
+  placement:
+    s1_query_embed: ckks
+    s2_similarity: ckks
+    s3_topk: tfhe
+    s4_context: tfhe
+    s5_generation: tfhe
+    s6_token_control: tfhe
+  description: 'Coarse layer-wise hybrid (the partition BLB critiques): once control forces a switch to
+    TFHE after similarity, the pipeline stays in TFHE, forcing generation arithmetic into TFHE. Single
+    conversion boundary at s2->s3 but very costly generation.'
+- kind: tfhe_only
+  placement:
+    s1_query_embed: tfhe
+    s2_similarity: tfhe
+    s3_topk: tfhe
+    s4_context: tfhe
+    s5_generation: tfhe
+    s6_token_control: tfhe
+  description: 'Monolithic TFHE stress baseline: all arithmetic emulated with PBS-heavy integer circuits.
+    Maximal control fidelity, worst arithmetic throughput.'
+workloads:
+- D: 10000
+  d: 768
+  k: 10
+  T_max: 512
+  L_max: 128
+  b: 1
+  lam: 128
+  hidden: 768
+  layers: 12
+  heads: 12
+  vocab: 32000
+  vocab_subset: 256
+  name: large_D10000
+- D: 100000
+  d: 768
+  k: 10
+  T_max: 512
+  L_max: 128
+  b: 1
+  lam: 128
+  hidden: 768
+  layers: 12
+  heads: 12
+  vocab: 32000
+  vocab_subset: 256
+  name: large_D100000
+- D: 1000000
+  d: 768
+  k: 10
+  T_max: 512
+  L_max: 128
+  b: 1
+  lam: 128
+  hidden: 768
+  layers: 12
+  heads: 12
+  vocab: 32000
+  vocab_subset: 256
+  name: large_D1000000
+- D: 100000
+  d: 384
+  k: 10
+  T_max: 512
+  L_max: 128
+  b: 1
+  lam: 128
+  hidden: 1024
+  layers: 24
+  heads: 16
+  vocab: 32000
+  vocab_subset: 512
+  name: large_d384
+- D: 100000
+  d: 768
+  k: 10
+  T_max: 512
+  L_max: 128
+  b: 1
+  lam: 128
+  hidden: 1024
+  layers: 24
+  heads: 16
+  vocab: 32000
+  vocab_subset: 512
+  name: large_d768
+- D: 100000
+  d: 1024
+  k: 10
+  T_max: 512
+  L_max: 128
+  b: 1
+  lam: 128
+  hidden: 1024
+  layers: 24
+  heads: 16
+  vocab: 32000
+  vocab_subset: 512
+  name: large_d1024
+- D: 100000
+  d: 1536
+  k: 10
+  T_max: 512
+  L_max: 128
+  b: 1
+  lam: 128
+  hidden: 1024
+  layers: 24
+  heads: 16
+  vocab: 32000
+  vocab_subset: 512
+  name: large_d1536
+- D: 100000
+  d: 768
+  k: 10
+  T_max: 1024
+  L_max: 64
+  b: 1
+  lam: 128
+  hidden: 1024
+  layers: 24
+  heads: 16
+  vocab: 32000
+  vocab_subset: 512
+  name: large_L64
+- D: 100000
+  d: 768
+  k: 10
+  T_max: 1024
+  L_max: 128
+  b: 1
+  lam: 128
+  hidden: 1024
+  layers: 24
+  heads: 16
+  vocab: 32000
+  vocab_subset: 512
+  name: large_L128
+- D: 100000
+  d: 768
+  k: 10
+  T_max: 1024
+  L_max: 256
+  b: 1
+  lam: 128
+  hidden: 1024
+  layers: 24
+  heads: 16
+  vocab: 32000
+  vocab_subset: 512
+  name: large_L256
+- D: 100000
+  d: 768
+  k: 10
+  T_max: 1024
+  L_max: 512
+  b: 1
+  lam: 128
+  hidden: 1024
+  layers: 24
+  heads: 16
+  vocab: 32000
+  vocab_subset: 512
+  name: large_L512
+- D: 100000
+  d: 768
+  k: 10
+  T_max: 512
+  L_max: 128
+  b: 1
+  lam: 128
+  hidden: 768
+  layers: 12
+  heads: 12
+  vocab: 32000
+  vocab_subset: 256
+  name: large_lam128
+- D: 100000
+  d: 768
+  k: 10
+  T_max: 512
+  L_max: 128
+  b: 1
+  lam: 192
+  hidden: 768
+  layers: 12
+  heads: 12
+  vocab: 32000
+  vocab_subset: 256
+  name: large_lam192
+- D: 100000
+  d: 768
+  k: 10
+  T_max: 512
+  L_max: 128
+  b: 1
+  lam: 256
+  hidden: 768
+  layers: 12
+  heads: 12
+  vocab: 32000
+  vocab_subset: 256
+  name: large_lam256
+datasets:
+- synthetic
+- scifact
+- nfcorpus
+- fiqa
+- msmarco
+- nq
+- hotpotqa
+control:
+  repeats: 2
+  warmup: 1
+  seed: 1234
+  timeout_s: 0.0
+  measure_memory: true
+  record_per_op: true
+output_dir: results
+extra: {}

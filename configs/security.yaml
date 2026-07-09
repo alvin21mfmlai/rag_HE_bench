@@ -1,0 +1,73 @@
+# Security sweep -- lambda in {128,192,256} end-to-end (Sec. 4.3 / 6.2).
+# Auto-generated: ExperimentConfig.to_dict()-compatible. Loadable via
+#   crag_bench.runner.run_config_file(path)  /  ExperimentConfig.from_dict(yaml).
+# Backends default to ckks=auto, tfhe=auto (registry resolves real->numpy->cost_model).
+name: security
+level: level3_small_e2e
+backends:
+  ckks: auto
+  tfhe: auto
+  conversion: auto
+designs:
+- kind: tfhe_assisted
+  placement:
+    s1_query_embed: ckks
+    s2_similarity: ckks
+    s3_topk: tfhe
+    s4_context: tfhe
+    s5_generation: ckks
+    s6_token_control: tfhe
+  description: 'Proposed stage-aware hybrid: CKKS keeps SIMD arithmetic (embedding, similarity, generation);
+    TFHE handles compact control (top-k, context selection, token control). Conversions at s2->s3, s4->s5,
+    s5->s6.'
+workloads:
+- D: 200
+  d: 384
+  k: 5
+  T_max: 128
+  L_max: 32
+  b: 1
+  lam: 128
+  hidden: 384
+  layers: 6
+  heads: 6
+  vocab: 30522
+  vocab_subset: 128
+  name: sec_lam128
+- D: 200
+  d: 384
+  k: 5
+  T_max: 128
+  L_max: 32
+  b: 1
+  lam: 192
+  hidden: 384
+  layers: 6
+  heads: 6
+  vocab: 30522
+  vocab_subset: 128
+  name: sec_lam192
+- D: 200
+  d: 384
+  k: 5
+  T_max: 128
+  L_max: 32
+  b: 1
+  lam: 256
+  hidden: 384
+  layers: 6
+  heads: 6
+  vocab: 30522
+  vocab_subset: 128
+  name: sec_lam256
+datasets:
+- synthetic
+control:
+  repeats: 3
+  warmup: 1
+  seed: 1234
+  timeout_s: 0.0
+  measure_memory: true
+  record_per_op: true
+output_dir: results
+extra: {}

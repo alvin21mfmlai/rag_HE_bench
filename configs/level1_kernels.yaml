@@ -1,0 +1,139 @@
+# Level 1 -- isolated CKKS/TFHE/conversion kernels (Sec. 6.1).
+# Auto-generated: ExperimentConfig.to_dict()-compatible. Loadable via
+#   crag_bench.runner.run_config_file(path)  /  ExperimentConfig.from_dict(yaml).
+# Backends default to ckks=auto, tfhe=auto (registry resolves real->numpy->cost_model).
+name: level1_kernels
+level: level1_kernel
+backends:
+  ckks: auto
+  tfhe: auto
+  conversion: auto
+designs: []
+workloads:
+- D: 64
+  d: 128
+  k: 5
+  T_max: 64
+  L_max: 16
+  b: 1
+  lam: 128
+  hidden: 768
+  layers: 12
+  heads: 12
+  vocab: 32000
+  vocab_subset: 256
+  name: kernel_d128
+- D: 64
+  d: 256
+  k: 5
+  T_max: 64
+  L_max: 16
+  b: 1
+  lam: 128
+  hidden: 768
+  layers: 12
+  heads: 12
+  vocab: 32000
+  vocab_subset: 256
+  name: kernel_d256
+- D: 64
+  d: 384
+  k: 5
+  T_max: 64
+  L_max: 16
+  b: 1
+  lam: 128
+  hidden: 768
+  layers: 12
+  heads: 12
+  vocab: 32000
+  vocab_subset: 256
+  name: kernel_d384
+- D: 64
+  d: 768
+  k: 5
+  T_max: 64
+  L_max: 16
+  b: 1
+  lam: 128
+  hidden: 768
+  layers: 12
+  heads: 12
+  vocab: 32000
+  vocab_subset: 256
+  name: kernel_d768
+- D: 64
+  d: 1024
+  k: 5
+  T_max: 64
+  L_max: 16
+  b: 1
+  lam: 128
+  hidden: 768
+  layers: 12
+  heads: 12
+  vocab: 32000
+  vocab_subset: 256
+  name: kernel_d1024
+- D: 16
+  d: 384
+  k: 5
+  T_max: 64
+  L_max: 16
+  b: 1
+  lam: 128
+  hidden: 768
+  layers: 12
+  heads: 12
+  vocab: 32000
+  vocab_subset: 256
+  name: kernel_D16
+- D: 64
+  d: 384
+  k: 5
+  T_max: 64
+  L_max: 16
+  b: 1
+  lam: 128
+  hidden: 768
+  layers: 12
+  heads: 12
+  vocab: 32000
+  vocab_subset: 256
+  name: kernel_D64
+- D: 256
+  d: 384
+  k: 5
+  T_max: 64
+  L_max: 16
+  b: 1
+  lam: 128
+  hidden: 768
+  layers: 12
+  heads: 12
+  vocab: 32000
+  vocab_subset: 256
+  name: kernel_D256
+- D: 1024
+  d: 384
+  k: 5
+  T_max: 64
+  L_max: 16
+  b: 1
+  lam: 128
+  hidden: 768
+  layers: 12
+  heads: 12
+  vocab: 32000
+  vocab_subset: 256
+  name: kernel_D1024
+datasets: []
+control:
+  repeats: 5
+  warmup: 1
+  seed: 1234
+  timeout_s: 0.0
+  measure_memory: true
+  record_per_op: true
+output_dir: results
+extra: {}
